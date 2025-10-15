@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    {% if not otp_step %}
+                        <!-- Step 1: Register Form -->
+                        <h3 class="card-title mb-4 text-center">Register</h3>
+                        <form method="POST">
+                            <input type="hidden" name="step" value="generate">
+                            
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">Register & Send OTP</button>
+                        </form>
+                    {% else %}
+                        <!-- Step 2: OTP Verify Form -->
+                        <h3 class="card-title mb-4 text-center">Verify OTP</h3>
+                        <form method="POST">
+                            <input type="hidden" name="step" value="verify">
+                            <input type="hidden" name="email" value="{{ email }}">
+                            
+                            <div class="mb-3">
+                                <label for="otp" class="form-label">OTP</label>
+                                <input type="text" class="form-control" id="otp" name="otp" placeholder="Enter OTP" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100">Verify OTP</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
