@@ -213,9 +213,9 @@ def verify_otp():
         "token": token,
         "next_step": "/api/consent/collect"
     }), 200
-# ===============================
+# ==============================
 # CONSENT ROUTE
-# ===============================
+# ==============================
 consent_bp = Blueprint("consent", __name__, url_prefix="/api/consent")
 
 def get_user_from_token():
